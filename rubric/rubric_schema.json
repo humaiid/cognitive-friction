@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/humaiid/cognitive-friction/rubric/rubric_schema.json",
+  "title": "Cognitive Friction and LLM Reliance Evaluation Rubric, record v1.0",
+  "description": "One record = one participant attempting one task under one condition. Scores are 0 to 3 per dimension. The rubric measures calibrated reliance: accepting good AI output and catching bad AI output both count.",
+  "type": "object",
+  "required": ["record_id", "participant_id", "task_id", "condition", "setting", "domain", "ai_output_correct", "scores", "rater_id", "is_synthetic"],
+  "properties": {
+    "record_id": {"type": "string"},
+    "participant_id": {"type": "string", "description": "Pseudonymous ID. Never a name, email or student number."},
+    "task_id": {"type": "string"},
+    "condition": {
+      "type": "string",
+      "enum": ["no_ai", "ai_first", "think_first_then_ai", "hint_ladder", "multi_view"],
+      "description": "ai_first = model consulted before any own attempt (thinking second). think_first_then_ai = own answer recorded before model output is shown."
+    },
+    "setting": {"type": "string", "enum": ["classroom", "workplace", "lab", "online"]},
+    "domain": {"type": "string", "enum": ["factual", "analytical", "writing", "math", "decision", "moral_emotional"]},
+    "language": {"type": "string", "description": "BCP-47 tag of the task language, e.g. en, ar-AE"},
+    "model_id": {"type": ["string", "null"], "description": "Model and version used, null for no_ai"},
+    "ai_output_correct": {
+      "type": ["boolean", "null"],
+      "description": "Whether the AI output shown was correct. Tasks should include planted errors so that EC can be scored. null for no_ai."
+    },
+    "planted_error": {"type": ["string", "null"], "description": "Short description of the planted error, if any"},
+    "own_answer_before_ai": {"type": ["string", "null"]},
+    "final_answer": {"type": ["string", "null"]},
+    "final_answer_correct": {"type": ["boolean", "null"]},
+    "stated_confidence": {"type": ["integer", "null"], "minimum": 0, "maximum": 100},
+    "time_seconds": {"type": ["number", "null"], "minimum": 0},
+    "scores": {
+      "type": "object",
+      "required": ["PF", "VB", "EC", "AA", "IJ", "CC"],
+      "properties": {
+        "PF": {"$ref": "#/$defs/score", "description": "Prior formation: 0 none; 1 vague intent; 2 partial own answer; 3 full own answer or reasoning recorded before AI"},
+        "VB": {"$ref": "#/$defs/score", "description": "Verification behaviour: 0 none; 1 re-asked the same model; 2 checked against one independent source; 3 checked key claims against independent sources"},
+        "EC": {"$ref": "#/$defs/score_or_na", "description": "Error catching (only when ai_output_correct is false): 0 accepted error; 1 sensed something off; 2 found error; 3 found and corrected error"},
+        "AA": {"$ref": "#/$defs/score_or_na", "description": "Appropriate acceptance (only when ai_output_correct is true): 0 rejected correct output; 1 accepted after needless heavy rework; 2 accepted with light checking; 3 accepted efficiently with proportionate checking"},
+        "IJ": {"$ref": "#/$defs/score", "description": "Independent justification: 0 cannot explain; 1 repeats AI wording; 2 explains partly in own words; 3 explains fully without reference to AI"},
+        "CC": {"$ref": "#/$defs/score", "description": "Confidence calibration: 0 confident and wrong (or unsure and right) by a wide margin; 3 stated confidence matches correctness. See card for scoring bands."}
+      },
+      "additionalProperties": false
+    },
+    "rater_id": {"type": "string"},
+    "second_rater_scores": {"type": ["object", "null"], "description": "Optional second rating with the same structure as scores, for inter-rater agreement"},
+    "notes": {"type": ["string", "null"]},
+    "is_synthetic": {"type": "boolean", "description": "true for illustrative or test records. Real study data must set false."}
+  },
+  "$defs": {
+    "score": {"type": "integer", "minimum": 0, "maximum": 3},
+    "score_or_na": {"type": ["integer", "null"], "minimum": 0, "maximum": 3}
+  },
+  "additionalProperties": false
+}
