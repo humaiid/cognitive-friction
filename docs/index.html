@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Frictionless Mind | Humaid Bin Abed Alaryani</title>
+<meta name="description" content="Working paper on cognitive offloading, algorithmic deference and the population-scale risk of thinking second, with a reproducible country dataset and an open reliance rubric.">
+<meta property="og:title" content="The Frictionless Mind">
+<meta property="og:description" content="What happens when whole populations ask the model before they think.">
+<style>
+:root{
+  --bg:#0b0b0c; --panel:#141416; --line:#2a2a2e; --text:#f3f1ea; --muted:#a9a6a0;
+  --accent:#f47230; --blue:#4b9bf0; --good:#3ec28f; --warn:#e8b13a; --weak:#e86b6b;
+  --serif: "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans: -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+[data-theme="light"]{
+  --bg:#fbfaf6; --panel:#ffffff; --line:#e3e0d8; --text:#121212; --muted:#5d5a55;
+  --accent:#d4561a; --blue:#1f6fcf; --good:#1c8a5f; --warn:#a87400; --weak:#c03a3a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--text);text-decoration-color:var(--accent);text-underline-offset:3px}
+a:hover{color:var(--accent)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:16px}
+nav .brand{font-family:var(--serif);font-size:18px;letter-spacing:.2px}
+nav .links{display:flex;gap:18px;font-size:14px;color:var(--muted);flex-wrap:wrap}
+nav .links a{text-decoration:none;color:var(--muted)}
+nav .links a:hover{color:var(--text)}
+#themeBtn{background:none;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer}
+header.hero{padding:88px 0 56px;border-bottom:1px solid var(--line)}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(40px,7vw,84px);line-height:1.02;margin:14px 0 18px;letter-spacing:-.02em}
+.dek{font-family:var(--serif);font-size:clamp(20px,2.4vw,26px);line-height:1.4;color:var(--muted);max-width:780px;margin:0}
+.byline{margin-top:28px;font-size:14px;color:var(--muted)}
+.byline b{color:var(--text);font-weight:600}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:10px 16px;border:1px solid var(--text);border-radius:2px;font-size:14px;text-decoration:none;font-weight:600}
+.btn.primary{background:var(--text);color:var(--bg)}
+.btn.primary:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(28px,3.6vw,40px);margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 28px;max-width:720px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.stat{background:var(--bg);padding:22px}
+.stat .n{font-family:var(--serif);font-size:48px;line-height:1;letter-spacing:-.02em}
+.stat .l{font-size:14px;color:var(--muted);margin-top:10px}
+.stat .s{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:8px;opacity:.8}
+.thesis p{font-family:var(--serif);font-size:21px;line-height:1.55;max-width:760px}
+.thesis p:first-of-type::first-letter{font-size:64px;float:left;line-height:.9;padding:6px 10px 0 0;color:var(--accent)}
+.pull{border-left:3px solid var(--accent);padding:4px 0 4px 20px;margin:28px 0;font-family:var(--serif);font-size:26px;line-height:1.35;max-width:760px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center}
+.controls span{font-size:13px;color:var(--muted);margin-right:4px}
+.seg button{background:none;border:1px solid var(--line);color:var(--muted);padding:6px 12px;font-size:13px;cursor:pointer;margin-right:-1px}
+.seg button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:760px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);cursor:pointer;white-space:nowrap;user-select:none}
+th:hover{color:var(--text)}
+th .arrow{opacity:.5;margin-left:4px}
+td.num{font-variant-numeric:tabular-nums;text-align:right}
+th.num{text-align:right}
+tr.hl td:first-child{color:var(--accent);font-weight:600}
+tbody tr:hover{background:color-mix(in srgb,var(--text) 4%,transparent)}
+.barcell{width:34%}
+.bar{position:relative;height:14px;background:color-mix(in srgb,var(--text) 6%,transparent)}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:0 3px 3px 0}
+.bar b{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--muted)}
+tr.hl .bar i{background:var(--accent)}
+.na{color:var(--muted);opacity:.7}
+.flag{font-family:var(--mono);font-size:10px;color:var(--warn);border:1px solid var(--warn);padding:0 4px;margin-left:4px;border-radius:2px}
+.note{font-size:13px;color:var(--muted);margin-top:12px;max-width:860px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media (max-width:720px){.grid2{grid-template-columns:1fr}}
+td:first-child{white-space:nowrap}
+.card{border:1px solid var(--line);padding:22px;background:var(--panel)}
+.card h3{font-family:var(--serif);font-weight:500;font-size:22px;margin:0 0 6px}
+.card p{margin:8px 0 0;font-size:15px;color:var(--muted)}
+.grade{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:2px;border:1px solid}
+.g-strong{color:var(--good);border-color:var(--good)}
+.g-mod{color:var(--warn);border-color:var(--warn)}
+.g-weak{color:var(--weak);border-color:var(--weak)}
+ol.take{counter-reset:t;list-style:none;padding:0;margin:0;max-width:820px}
+ol.take li{counter-increment:t;position:relative;padding:18px 0 18px 64px;border-top:1px solid var(--line);font-size:17px}
+ol.take li::before{content:counter(t,decimal-leading-zero);position:absolute;left:0;top:16px;font-family:var(--mono);color:var(--accent);font-size:14px}
+ol.take li b{font-weight:600}
+.audit{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:20px}
+.audit div{background:var(--bg);padding:18px}
+.audit .n{font-family:var(--serif);font-size:36px;line-height:1}
+.audit .l{font-size:13px;color:var(--muted);margin-top:6px}
+pre{background:var(--panel);border:1px solid var(--line);padding:18px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.5;margin:0}
+.copyrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.copyrow button{background:none;border:1px solid var(--line);color:var(--text);padding:4px 12px;font-size:13px;cursor:pointer}
+footer{padding:40px 0 64px;color:var(--muted);font-size:13px}
+@media (max-width:640px){
+  body{font-size:16px}
+  nav .links{display:none}
+  header.hero{padding:56px 0 40px}
+  section{padding:48px 0}
+  .thesis p{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <div class="brand">The Frictionless Mind</div>
+  <div class="links">
+    <a href="#thesis">Thesis</a><a href="#countries">Countries</a><a href="#evidence">Evidence</a><a href="#takeaways">Takeaways</a><a href="#audit">Sources</a><a href="#cite">Cite</a>
+  </div>
+  <button id="themeBtn" type="button" aria-label="Toggle light or dark theme">Light</button>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">Working paper v1.0 &middot; December 2026</div>
+  <h1>The Frictionless Mind</h1>
+  <p class="dek">Cognitive offloading, algorithmic deference and the population-scale risk of thinking second.</p>
+  <div class="byline"><b>Humaid Bin Abed Alaryani</b> &middot; Zayed University, Abu Dhabi</div>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/humaiid/cognitive-friction/blob/main/paper/paper.pdf">Read the paper (PDF)</a>
+    <a class="btn" href="https://github.com/humaiid/cognitive-friction">Code and data</a>
+    <a class="btn" href="https://huggingface.co/datasets/humaiid/cognitive-friction-rubric">Reliance rubric</a>
+  </div>
+</div></header>
+
+<section><div class="wrap">
+  <div class="stats">
+    <div class="stat"><div class="n">18.8%</div><div class="l">of the world's working-age population used generative AI in June 2026</div><div class="s">Microsoft AI Economy Institute, telemetry</div></div>
+    <div class="stat"><div class="n">73.3%</div><div class="l">in the UAE, the highest of 147 economies</div><div class="s">Microsoft, Q2 2026</div></div>
+    <div class="stat"><div class="n">&minus;17%</div><div class="l">unaided exam scores after practising with unrestricted GPT-4</div><div class="s">Bastani et al., PNAS 2025</div></div>
+    <div class="stat"><div class="n">66%</div><div class="l">of workers using AI relied on its output without checking accuracy</div><div class="s">Univ. of Melbourne and KPMG, 2025</div></div>
+  </div>
+</div></section>
+
+<section id="thesis"><div class="wrap thesis">
+  <div class="kicker">Thesis</div>
+  <h2>The answer now arrives before the thinking does</h2>
+  <p>Ask a question and a fluent, confident answer appears in under two seconds. For a growing share of people that exchange has replaced an older sequence: wonder, search, compare, doubt, decide. The struggle in that sequence was annoying. It was also how judgment got built.</p>
+  <div class="pull">The risk is a specific habit: consulting the model before forming your own view, so its answer becomes the anchor everything else adjusts around.</div>
+  <p>Call it thinking second. One person doing it loses a little practice. Millions doing it with the same few models lose something no individual can see from inside a chat window: the variety of routes by which a society reaches its conclusions, and the independence of its errors.</p>
+  <p>The countries with the highest adoption are not doomed. They are the places where getting this right pays most, and where schools, product design and measurement can still set the norm.</p>
+</div></section>
+
+<section id="countries"><div class="wrap">
+  <div class="kicker">Data</div>
+  <h2>Who relies most</h2>
+  <p class="sub">Nine focal economies. Every value comes from a named public source; nothing is estimated. Click a column to sort. "n/a" means no comparable published figure exists.</p>
+  <div class="controls">
+    <span>Bar shows</span>
+    <div class="seg" role="group" aria-label="Bar metric">
+      <button type="button" data-metric="q2" aria-pressed="true">Use, Q2 2026</button><button type="button" data-metric="growth" aria-pressed="false">Change since H1 2025</button>
+    </div>
+  </div>
+  <div class="tablewrap">
+    <table id="ctable">
+      <thead><tr>
+        <th data-k="economy">Economy<span class="arrow"></span></th>
+        <th data-k="q2" class="num">Use %<span class="arrow"></span></th>
+        <th class="barcell" data-k="q2">Use, with H1 2025 marker<span class="arrow"></span></th>
+        <th data-k="growth" class="num">Change pp<span class="arrow"></span></th>
+        <th data-k="oxf" class="num">Gov. readiness rank<span class="arrow"></span></th>
+        <th data-k="firms" class="num">Firms using AI %<span class="arrow"></span></th>
+        <th data-k="people" class="num">People, survey %<span class="arrow"></span></th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="note"><b>Use</b>: share of people aged 15-64 who used a generative AI product, Microsoft AI Economy Institute, Global AI Diffusion Q2 2026 (telemetry-based); the grey tick marks H1 2025. <b>Gov. readiness</b>: Oxford Insights Government AI Readiness Index 2025, corrected Jan 2026 edition, rank of 195. <b>Firms</b>: Eurostat 2025, enterprises with 10+ employees using any AI (EU 20.0%); Ireland from its Central Statistics Office. <b>People, survey</b>: Eurostat 2025, ages 16-74 using generative AI in the last three months (EU 32.7%). Norway's and France's firm values match their national statistics offices. China's figure is likely an undercount; Microsoft expects larger revisions there as coverage widens.</p>
+</div></section>
+
+<section id="evidence"><div class="wrap">
+  <div class="kicker">Mechanisms</div>
+  <h2>Four ways thinking second wears people down</h2>
+  <p class="sub">Each graded by the strength of the evidence behind it, not by how alarming it sounds.</p>
+  <div class="grid2">
+    <div class="card"><span class="grade g-mod">Moderate</span><h3>Skill atrophy</h3><p>Nearly 1,000 students: unrestricted GPT-4 raised practice scores 48% and cut unaided exam scores 17%. A hint-based tutor avoided the harm. Same model, different design.</p></div>
+    <div class="card"><span class="grade g-strong">Strong</span><h3>Algorithmic deference</h3><p>758 consultants: on a task outside the model's competence, AI users were 19 points less likely to be right, and their wrong answers were more persuasive.</p></div>
+    <div class="card"><span class="grade g-mod">Moderate</span><h3>Convergence</h3><p>Stories written with AI ideas were rated more creative and were more alike. Individually better, collectively narrower.</p></div>
+    <div class="card"><span class="grade g-weak">Weak to moderate</span><h3>Affective dependence</h3><p>In a 28-day trial with about 1,000 people, very heavy chatbot use went with more loneliness and emotional dependence. Direction of cause unknown.</p></div>
+  </div>
+  <p class="note">The often-cited MIT EEG study (n = 54, preprint) is treated as suggestive only. Full grading in the paper, Section 2.6.</p>
+</div></section>
+
+<section id="takeaways"><div class="wrap">
+  <div class="kicker">Takeaways</div>
+  <h2>What follows</h2>
+  <ol class="take">
+    <li><b>Order matters more than access.</b> Attempt first, then consult. Every safeguard in the paper is a way of restoring that order.</li>
+    <li><b>Use and readiness are different things.</b> The UAE leads the world in use and ranks 19th in government readiness; the US ranks 1st in readiness and 21st in use.</li>
+    <li><b>Population risk lives in the aggregate.</b> Epistemic monoculture, correlated error and quiet steering are invisible to any single user, because every single answer looks fine.</li>
+    <li><b>Design can fix a lot.</b> Think-first modes, hint ladders, visible disagreement and anti-sycophancy tests are cheap and already shown to work in at least one setting.</li>
+    <li><b>Measure the how, not just the how many.</b> Four extra survey questions on verification and confidence would make an honest national reliance index possible. Until then, no composite risk score is credible.</li>
+  </ol>
+</div></section>
+
+<section id="audit"><div class="wrap">
+  <div class="kicker">Audit trail</div>
+  <h2>Every number has a receipt</h2>
+  <p class="sub">All 34 references were checked against their publishers and are graded in <a href="https://github.com/humaiid/cognitive-friction/blob/main/SOURCES_AUDIT.md">SOURCES_AUDIT.md</a> by method, reliability and verification status, and every sentence that carries a number is traced to its source in <a href="https://github.com/humaiid/cognitive-friction/blob/main/CLAIMS_LEDGER.md">CLAIMS_LEDGER.md</a>.</p>
+  <div class="audit">
+    <div><div class="n">34</div><div class="l">references checked against their publishers</div></div>
+    <div><div class="n">147</div><div class="l">economies in the Microsoft file used, unmodified</div></div>
+    <div><div class="n">5</div><div class="l">curated values flagged for live re-check</div></div>
+    <div><div class="n">0</div><div class="l">imputed or estimated national values</div></div>
+  </div>
+  <div class="tablewrap"><table style="min-width:640px">
+    <thead><tr><th style="cursor:default">Source type</th><th style="cursor:default">Examples</th><th style="cursor:default">Method</th><th style="cursor:default">Grade</th></tr></thead>
+    <tbody>
+      <tr><td>Official statistics</td><td>Eurostat enterprise and household surveys</td><td>Survey</td><td><span class="grade g-strong">A</span></td></tr>
+      <tr><td>Randomized experiments</td><td>Bastani et al. (PNAS); Dell'Acqua et al. (Org. Science); Doshi and Hauser (Sci. Adv.)</td><td>Field / online experiment</td><td><span class="grade g-strong">A</span></td></tr>
+      <tr><td>Modelled usage</td><td>Microsoft AI Diffusion; OpenAI-NBER usage study</td><td>Telemetry</td><td><span class="grade g-mod">B</span></td></tr>
+      <tr><td>Large surveys and indices</td><td>Univ. of Melbourne and KPMG; Oxford Insights</td><td>Panel survey; composite index</td><td><span class="grade g-mod">B</span></td></tr>
+      <tr><td>Preprints, small samples</td><td>MIT EEG study; 36-person ideation study</td><td>Lab study</td><td><span class="grade g-weak">C</span></td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="cite"><div class="wrap">
+  <div class="kicker">Cite</div>
+  <h2>BibTeX</h2>
+  <div class="copyrow"><span class="sub" style="margin:0">Working paper, not peer reviewed</span><button type="button" id="copyBtn">Copy</button></div>
+<pre id="bib">@misc{alaryani2026frictionless,
+  author       = {Alaryani, Humaid Bin Abed},
+  title        = {The Frictionless Mind: Cognitive Offloading, Algorithmic
+                  Deference and the Population-Scale Risk of Thinking Second},
+  year         = {2026},
+  month        = dec,
+  howpublished = {Working paper v1.0, not peer reviewed},
+  url          = {https://github.com/humaiid/cognitive-friction},
+  note         = {Independent working paper; not an official publication of Zayed University}
+}</pre>
+</div></section>
+
+<footer><div class="wrap">
+  &copy; 2026 Humaid Bin Abed Alaryani. Text and figures CC BY 4.0; code MIT. Data: Microsoft AI Economy Institute, Eurostat, Oxford Insights, University of Melbourne and KPMG. This page uses no trackers and no external scripts.
+</div></footer>
+
+<script>
+const DATA = [{"economy": "United Arab Emirates", "h1": 59.4, "q2": 73.3, "growth": 13.9, "oxf": 19, "firms": null, "firms_verify": false, "people": null}, {"economy": "Singapore", "h1": 58.6, "q2": 64.3, "growth": 5.7, "oxf": 7, "firms": null, "firms_verify": false, "people": null}, {"economy": "Ireland", "h1": 41.7, "q2": 49.9, "growth": 8.2, "oxf": 17, "firms": 20.2, "firms_verify": false, "people": null}, {"economy": "France", "h1": 40.9, "q2": 49.6, "growth": 8.7, "oxf": 2, "firms": 18.2, "firms_verify": false, "people": null}, {"economy": "Norway", "h1": 45.3, "q2": 49.4, "growth": 4.1, "oxf": 10, "firms": 28.9, "firms_verify": false, "people": 56.0}, {"economy": "United Kingdom", "h1": 36.4, "q2": 43.7, "growth": 7.3, "oxf": 3, "firms": null, "firms_verify": false, "people": null}, {"economy": "Denmark", "h1": 26.6, "q2": 32.4, "growth": 5.8, "oxf": 11, "firms": 42.0, "firms_verify": false, "people": 48.0}, {"economy": "United States", "h1": 26.3, "q2": 33.0, "growth": 6.7, "oxf": 1, "firms": null, "firms_verify": false, "people": null}, {"economy": "China", "h1": 15.4, "q2": 17.5, "growth": 2.1, "oxf": 8, "firms": null, "firms_verify": false, "people": null}];
+const tbody = document.querySelector('#ctable tbody');
+let sortKey = 'q2', sortDir = -1, barMetric = 'q2';
+const fmt = (v, d=1) => (v === null || v === undefined) ? '<span class="na">n/a</span>' : Number(v).toFixed(d);
+function render(){
+  const rows = [...DATA].sort((a,b)=>{
+    const x=a[sortKey], y=b[sortKey];
+    if (x===null && y===null) return 0;
+    if (x===null) return 1;
+    if (y===null) return -1;
+    if (typeof x === 'string') return sortDir * x.localeCompare(y);
+    return sortDir * (x - y);
+  });
+  const maxG = Math.max(...DATA.map(d=>d.growth));
+  tbody.innerHTML = rows.map(d=>{
+    let bar;
+    if (barMetric === 'q2'){
+      bar = `<div class="bar" title="H1 2025: ${d.h1}% → Q2 2026: ${d.q2}%"><i style="width:${d.q2/80*100}%"></i><b style="left:${d.h1/80*100}%"></b></div>`;
+    } else {
+      bar = `<div class="bar" title="+${d.growth} percentage points"><i style="width:${d.growth/maxG*100}%"></i></div>`;
+    }
+    const firms = d.firms===null ? fmt(null) : fmt(d.firms) + (d.firms_verify ? '<span class="flag">VERIFY</span>' : '');
+    return `<tr class="${d.economy==='United Arab Emirates'?'hl':''}">
+      <td>${d.economy}</td>
+      <td class="num">${fmt(d.q2)}</td>
+      <td class="barcell">${bar}</td>
+      <td class="num">+${fmt(d.growth)}</td>
+      <td class="num">${d.oxf===null?fmt(null):d.oxf}</td>
+      <td class="num">${firms}</td>
+      <td class="num">${d.people===null?fmt(null):fmt(d.people,0)}</td>
+    </tr>`;
+  }).join('');
+  document.querySelectorAll('#ctable th').forEach(th=>{
+    const a = th.querySelector('.arrow'); if(!a) return;
+    a.textContent = th.dataset.k===sortKey ? (sortDir>0?'▲':'▼') : '';
+  });
+}
+document.querySelectorAll('#ctable th[data-k]').forEach(th=>{
+  th.addEventListener('click',()=>{
+    const k=th.dataset.k;
+    if (sortKey===k) sortDir*=-1; else {sortKey=k; sortDir = (k==='economy'||k==='oxf')?1:-1;}
+    render();
+  });
+});
+document.querySelectorAll('.seg button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    barMetric=b.dataset.metric;
+    document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed', x===b?'true':'false'));
+    render();
+  });
+});
+render();
+
+const root=document.documentElement, tbtn=document.getElementById('themeBtn');
+function setTheme(t){ root.setAttribute('data-theme',t); tbtn.textContent = t==='light'?'Dark':'Light'; try{localStorage.setItem('tfm-theme',t);}catch(e){} }
+let saved=null; try{saved=localStorage.getItem('tfm-theme');}catch(e){}
+setTheme(saved || (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light':'dark'));
+tbtn.addEventListener('click',()=>setTheme(root.getAttribute('data-theme')==='light'?'dark':'light'));
+
+document.getElementById('copyBtn').addEventListener('click',async e=>{
+  const txt=document.getElementById('bib').textContent;
+  try{ await navigator.clipboard.writeText(txt); e.target.textContent='Copied'; }
+  catch(err){ const r=document.createRange(); r.selectNodeContents(document.getElementById('bib')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); e.target.textContent='Selected, press Ctrl+C'; }
+  setTimeout(()=>e.target.textContent='Copy',2000);
+});
+</script>
+</body>
+</html>
