@@ -1,0 +1,30 @@
+country,metric_id,value,unit,period,source_id,verification_status,note
+United States,oxford_gair_rank,1,rank of 195,2025 index (corrected Jan 2026 edition),OXF2025,verified_primary,
+United States,oxford_gair_score,88.36,score 0-100,2025 index (corrected Jan 2026 edition),OXF2025,verified_primary,
+France,oxford_gair_rank,2,rank of 195,2025 index (corrected Jan 2026 edition),OXF2025,verified_primary,
+France,oxford_gair_score,80.81,score 0-100,2025 index (corrected Jan 2026 edition),OXF2025,verified_primary,
+United Kingdom,oxford_gair_rank,3,rank of 195,2025 index (corrected Jan 2026 edition),OXF2025,verified_primary,
+United Kingdom,oxford_gair_score,77.75,score 0-100,2025 index (corrected Jan 2026 edition),OXF2025,verified_primary,
+Singapore,oxford_gair_rank,7,rank of 195,2025 index (corrected Jan 2026 edition),OXF2025,verified_primary,
+Singapore,oxford_gair_score,,score 0-100,2025 index (corrected Jan 2026 edition),OXF2025,not_stated_in_report,Overall score not stated in report text; secondary sites quote 76.42. Pull from the Oxford Insights data download.
+China,oxford_gair_rank,8,rank of 195,2025 index (corrected Jan 2026 edition),OXF2025,verified_primary,The withdrawn Dec 2025 edition placed China 6th.
+Norway,oxford_gair_rank,10,rank of 195,2025 index (corrected Jan 2026 edition),OXF2025,verified_primary,
+Denmark,oxford_gair_rank,11,rank of 195,2025 index (corrected Jan 2026 edition),OXF2025,verified_primary,
+Ireland,oxford_gair_rank,17,rank of 195,2025 index (corrected Jan 2026 edition),OXF2025,verified_primary,
+United Arab Emirates,oxford_gair_rank,19,rank of 195,2025 index (corrected Jan 2026 edition),OXF2025,verified_primary,The withdrawn Dec 2025 edition placed the UAE 23rd with 66.87.
+United Arab Emirates,oxford_gair_score,,score 0-100,2025 index (corrected Jan 2026 edition),OXF2025,not_stated_in_report,Secondary sites quote 69.86. Pull from the Oxford Insights data download.
+Denmark,eurostat_enterprise_ai,42.0,% of enterprises (10+ employees) using at least one AI technology,2025,EUROSTAT_ENT2025,verified_primary,
+Norway,eurostat_enterprise_ai,28.9,% of enterprises (10+ employees) using at least one AI technology,2025,EUROSTAT_ENT2025,verified_secondary,Same value on several independent republishers of isoc_eb_ai; consistent with Statistics Norway 'three in ten' (2025).
+Ireland,eurostat_enterprise_ai,20.2,% of enterprises (10+ persons engaged) using at least one AI technology,2025,CSO_IE2026,verified_primary,National statistics office value (CSO 24 Mar 2026); mirrors of Eurostat isoc_eb_ai show 19.6.
+France,eurostat_enterprise_ai,18.2,% of enterprises (10+ employees) using at least one AI technology,2025,EUROSTAT_ENT2025,verified_secondary,Matches Insee Premiere 2120 (18%) to rounding; one decimal from Eurostat mirror.
+EU27,eurostat_enterprise_ai,20.0,% of enterprises (10+ employees) using at least one AI technology,2025,EUROSTAT_ENT2025,verified_primary,
+Denmark,eurostat_individual_genai,48,% of individuals aged 16-74 using generative AI tools in previous 3 months,2025,EUROSTAT_IND2025,verified_primary,
+Norway,eurostat_individual_genai,56,% of individuals aged 16-74 using generative AI tools in previous 3 months,2025,EUROSTAT_IND2025,verified_primary,
+EU27,eurostat_individual_genai,32.7,% of individuals aged 16-74 using generative AI tools in previous 3 months,2025,EUROSTAT_IND2025,verified_primary,
+EU27,eurostat_individual_genai_16_24,63.8,% of individuals aged 16-24 using generative AI tools in previous 3 months,2025,EUROSTAT_IND2025,verified_primary,
+United Arab Emirates,kpmg_use_ai,97,% of survey respondents reporting AI use for work study or personal purposes,survey Nov 2024 - Jan 2025,KPMG_UAE2025,verified_primary,Online representative panel; not comparable with telemetry.
+United Arab Emirates,kpmg_willing_rely,65,% of survey respondents willing to rely on information provided by an AI system,survey Nov 2024 - Jan 2025,KPMG_UAE2025,verified_primary,
+Global (47 countries),kpmg_use_regularly,66,% of respondents intentionally using AI with some regularity,survey Nov 2024 - Jan 2025,KPMG2025,verified_primary,
+Global (47 countries),kpmg_willing_trust,46,% of respondents willing to trust AI systems,survey Nov 2024 - Jan 2025,KPMG2025,verified_primary,
+Global (47 countries),kpmg_rely_without_checking,66,% of employees using AI at work who relied on output without evaluating accuracy,survey Nov 2024 - Jan 2025,KPMG2025,verified_primary,
+Global (47 countries),kpmg_mistakes,56,% of employees using AI at work who made mistakes in their work due to AI,survey Nov 2024 - Jan 2025,KPMG2025,verified_primary,

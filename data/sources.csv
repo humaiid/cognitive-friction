@@ -1,0 +1,11 @@
+source_id,name,publisher,year,method,url,reliability
+MSFT_Q22026,Global AI Diffusion: Q2 2026 Trends and Insights,Microsoft AI Economy Institute,2026,telemetry (modelled),https://blogs.microsoft.com/on-the-issues/2026/09/21/the-continued-state-of-global-ai-diffusion-in-2026/,B
+MSFT_DATA,ai-diffusion-report data (AI_Diffusion_Q22026_Update.csv),Microsoft (GitHub),2026,telemetry (modelled),https://github.com/microsoft/ai-diffusion-report/blob/main/data/AI_Diffusion_Q22026_Update.csv,B
+MSFT_METHOD,Measuring AI Diffusion: A Population-Normalized Metric for Tracking Global AI Usage (Misra et al.),arXiv,2025,methods paper,https://doi.org/10.48550/arXiv.2511.02781,B
+OXF2025,Government AI Readiness Index 2025 (corrected edition),Oxford Insights,2026,composite index (69 indicators),https://oxfordinsights.com/wp-content/uploads/2026/01/Government-AI-Readiness-Report-2025-1.pdf,B
+EUROSTAT_ENT2025,20% of EU enterprises use AI technologies (dataset isoc_eb_ai),Eurostat,2025,official enterprise survey,https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2,A
+EUROSTAT_IND2025,Use of artificial intelligence by individuals (dataset isoc_ai_iaiu),Eurostat,2026,official household survey,https://ec.europa.eu/eurostat/statistics-explained/SEPDF/cache/145512.pdf,A
+KPMG2025,Trust attitudes and use of artificial intelligence: A global study 2025,University of Melbourne and KPMG,2025,online survey (n=48340; 47 countries),https://doi.org/10.26188/28822919,B
+KPMG_UAE2025,Trust attitudes and use of AI: UAE insights,University of Melbourne and KPMG,2025,online panel survey (country cut),https://assets.kpmg.com/content/dam/kpmg/ae/pdf-2025/05/trust-attitudes-and-use-of-ai-uae-snapshot.pdf,B
+CSO_IE2026,Business in Ireland 2025: Digital sustainability and AI adoption,Central Statistics Office Ireland,2026,official enterprise survey,https://www.cso.ie/en/releasesandpublications/ep/p-biistit/businessinireland2025-sustainabilitythroughinnovationandtechnology/digitalsustainabilityandartificialintelligenceadoption,A
+INSEE2026,Les TIC dans les entreprises en 2025 (Insee Premiere 2120),Insee,2026,official enterprise survey,https://www.insee.fr/fr/statistiques/9025878,A
