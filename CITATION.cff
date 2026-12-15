@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the working paper below (preferred-citation)."
+title: "cognitive-friction: data, code and rubric for The Frictionless Mind"
+version: "1.0.0"
+date-released: "2026-12-15"
+license: MIT
+repository-code: "https://github.com/humaiid/cognitive-friction"
+url: "https://humaiid.github.io/cognitive-friction/"
+keywords:
+  - cognitive offloading
+  - automation bias
+  - human-AI interaction
+  - AI adoption
+  - AI governance
+authors:
+  - family-names: "Alaryani"
+    given-names: "Humaid Bin Abed"
+    affiliation: "Zayed University"
+preferred-citation:
+  type: generic
+  title: "The Frictionless Mind: Cognitive Offloading, Algorithmic Deference and the Population-Scale Risk of Thinking Second"
+  status: preprint
+  year: 2026
+  month: 12
+  notes: "Working paper v1.0. Not peer reviewed."
+  url: "https://github.com/humaiid/cognitive-friction"
+  authors:
+    - family-names: "Alaryani"
+      given-names: "Humaid Bin Abed"
+      affiliation: "Zayed University"
