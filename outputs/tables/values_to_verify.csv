@@ -1,0 +1,5 @@
+country,metric_id,value,unit,period,source_id,verification_status,note
+Singapore,oxford_gair_score,,score 0-100,2025 index (corrected Jan 2026 edition),OXF2025,not_stated_in_report,Overall score not stated in report text; secondary sites quote 76.42. Pull from the Oxford Insights data download.
+United Arab Emirates,oxford_gair_score,,score 0-100,2025 index (corrected Jan 2026 edition),OXF2025,not_stated_in_report,Secondary sites quote 69.86. Pull from the Oxford Insights data download.
+Norway,eurostat_enterprise_ai,28.9,% of enterprises (10+ employees) using at least one AI technology,2025,EUROSTAT_ENT2025,verified_secondary,Same value on several independent republishers of isoc_eb_ai; consistent with Statistics Norway 'three in ten' (2025).
+France,eurostat_enterprise_ai,18.2,% of enterprises (10+ employees) using at least one AI technology,2025,EUROSTAT_ENT2025,verified_secondary,Matches Insee Premiere 2120 (18%) to rounding; one decimal from Eurostat mirror.
